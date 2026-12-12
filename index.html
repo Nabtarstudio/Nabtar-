@@ -130,11 +130,14 @@ footer{background:var(--ink);color:#8f8a76;text-align:center;padding:30px 20px c
 <footer>© <span id="yr">2026</span> NABTAR. Drawn by hand.</footer>
 
 <script>
-const TEAM=[{n:'Abdulrahman (Fletch)',r:'Founder, Dev',l:'img/abdulrahman.png',i:'https://i.postimg.cc/B66q2bTm/Untitled43-20260617052753.png'},{n:'Hamed',r:'Co-founder, Developer',l:'img/hamed.png',i:'https://i.postimg.cc/5tStwp5N/Untitled12-20260227144237.png'},{n:'Sharar',r:'Co-founder, Artist',l:'img/sharar.jpg',i:'https://i.postimg.cc/qv8vZkKC/Shar-jpg.jpg'}];
+const TEAM=[{n:'Abdulrahman (Fletch)',r:'Founder, Dev',b:'abdulrahman',i:'https://i.postimg.cc/B66q2bTm/Untitled43-20260617052753.png'},{n:'Hamed',r:'Co-founder, Developer',b:'hamed',i:'https://i.postimg.cc/5tStwp5N/Untitled12-20260227144237.png'},{n:'Sharar',r:'Co-founder, Artist',b:'sharar',i:'https://i.postimg.cc/qv8vZkKC/Shar-jpg.jpg'}];
 const LINKS=[['YouTube','https://www.youtube.com/'],['itch.io','https://itch.io/'],['Discord','https://discord.com/']];
 const $=i=>document.getElementById(i);
-$('cards').innerHTML=TEAM.map(m=>`<article class="pol"><div class="ph">${m.n[0]}<img src="${m.l}" alt="${m.n}" loading="lazy" referrerpolicy="no-referrer" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src='${m.i}'}"></div><h3>${m.n}</h3><p>${m.r}</p></article>`).join('');
+$('cards').innerHTML=TEAM.map(m=>`<article class="pol"><div class="ph">${m.n[0]}<img data-b="${m.b}" data-r="${m.i}" alt="${m.n}" referrerpolicy="no-referrer"></div><h3>${m.n}</h3><p>${m.r}</p></article>`).join('');
 $('soc').innerHTML=LINKS.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener noreferrer">${l[0]}</a>`).join('');
+const EXT=['png','jpg','jpeg','webp'],DIR=['img/','images/',''];
+function tryImg(img){const c=[];DIR.forEach(d=>EXT.forEach(x=>c.push(d+img.dataset.b+'.'+x)));c.push(img.dataset.r);let k=0;img.onerror=()=>{k++;if(k<c.length)img.src=c[k];else img.remove()};img.src=c[0]}
+document.querySelectorAll('.ph img').forEach(tryImg);
 $('yr').textContent=new Date().getFullYear();
 setTimeout(()=>document.body.classList.add('ready'),100);
 /* doodle canvas */
