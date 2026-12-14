@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NABTAR</title>
-<meta name="claude:search" content="NABTAR, a small indie game studio. The site looks like a hand-made sketchbook: paper texture, ink drawings, a hero you can doodle on with your mouse or finger, game pages for Doodle and Out Of Service, and team polaroids.">
+<meta name="claude:search" content="NABTAR, a small indie game studio. The site looks like a hand-made sketchbook: paper texture, ink drawings, a hero where the title inks in letter by letter and you can doodle with colored pens using a mouse or finger, game pages for Doodle and Out Of Service, a tools section (video editor, VectorStudio, pixel editor, VERTEX 3D), and team polaroids.">
 <meta name="description" content="NABTAR is a small indie studio drawing strange worlds.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Space+Mono:wght@400;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
@@ -36,12 +36,24 @@ h2{font:900 clamp(2.2rem,6vw,4.4rem)/1.05 var(--d);margin:0 0 20px;max-width:15c
 .hc a{pointer-events:auto}
 h1{font:900 clamp(4.2rem,19vw,15rem)/.82 var(--d);margin:0;letter-spacing:-.04em;position:relative}
 h1 em{font-style:normal;color:transparent;-webkit-text-stroke:3px var(--ink)}
-.tl{font:500 clamp(1.1rem,3vw,1.5rem) var(--m);margin:26px auto 0;max-width:30ch}
-.ln path,.ln circle,.ln line{fill:none;stroke:var(--ink);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
-.ready .ln path,.ready .ln circle,.ready .ln line{animation:dr 2.4s .4s ease forwards}
-@keyframes dr{to{stroke-dashoffset:0}}
-.hint{position:absolute;bottom:34px;left:0;right:0;font:700 1.7rem var(--hand);color:var(--red);pointer-events:none;animation:wig 3s ease-in-out infinite}
+h1 .l{display:inline-block;opacity:0;transform:translateY(.35em) rotate(-8deg) scale(.9);filter:blur(6px)}
+.ready h1 .l{animation:inkin .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*.09s + .15s)}
+@keyframes inkin{60%{filter:blur(1px)}to{opacity:1;transform:none;filter:blur(0)}}
+h1::after{content:'';position:absolute;left:4%;right:4%;bottom:-.06em;height:.07em;background:var(--red);border-radius:99px;transform:scaleX(0) rotate(-1deg);transform-origin:left;opacity:.9}
+.ready h1::after{animation:ul .8s 1s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes ul{to{transform:scaleX(1) rotate(-1deg)}}
+.tl{font:500 clamp(1.1rem,3vw,1.5rem) var(--m);margin:30px auto 0;max-width:34ch}
+#rw{display:inline-block;color:var(--red);font-weight:700;border-bottom:2px dashed var(--red);transition:opacity .35s,transform .35s}
+#rw.out{opacity:0;transform:translateY(-8px) rotate(-2deg)}
+.hint{position:absolute;bottom:34px;left:0;right:0;font:700 1.7rem var(--hand);color:var(--red);pointer-events:none;animation:wig 3s ease-in-out infinite;transition:opacity .4s}
+.hint.gone{opacity:0}
 @keyframes wig{50%{transform:translateY(-6px) rotate(-1.5deg)}}
+.pens{position:absolute;z-index:3;left:50%;bottom:78px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:var(--pg);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:7px 12px;font:400 .75rem var(--m)}
+.pens button{font:inherit;cursor:pointer;color:var(--ink)}
+.pens .c{width:24px;height:24px;border-radius:50%;border:2px solid var(--ink);padding:0;background:var(--c)}
+.pens .c[aria-pressed=true]{box-shadow:0 0 0 3px var(--pg),0 0 0 5px var(--ink)}
+.pens .x{background:none;border:0;border-inline-start:2px solid var(--ink);padding:2px 0 2px 12px;font-weight:700}
+.pens .x:hover{color:var(--red)}
 .btn{display:inline-block;margin-top:34px;font:700 1rem var(--m);padding:14px 26px;background:var(--ink);color:var(--paper);box-shadow:5px 5px 0 var(--red);transition:.12s}
 .btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--red)}.btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--red)}
 /* about */
@@ -62,6 +74,21 @@ h1 em{font-style:normal;color:transparent;-webkit-text-stroke:3px var(--ink)}
 .pg p{margin:0 6px;color:var(--mut);font-size:1rem;line-height:1.6}
 .st{position:absolute;top:26px;right:-12px;font:700 .8rem var(--m);background:var(--red);color:#fff;padding:4px 12px;transform:rotate(6deg);z-index:2}
 .tags{display:flex;gap:8px;flex-wrap:wrap;margin:14px 6px 0}.tags span{font:400 .75rem var(--m);border:1.5px solid var(--ink);padding:1px 8px}
+/* tools */
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:54px 40px;margin-top:46px}
+.tc{position:relative;background:var(--pg);padding:24px 24px 26px;box-shadow:7px 7px 0 var(--ink);transition:transform .25s}
+.tc:nth-child(odd){transform:rotate(-.9deg)}.tc:nth-child(even){transform:rotate(1deg)}.tc:hover{transform:rotate(0) translateY(-6px)}
+.tc::before{content:'';position:absolute;inset:6px;border:2px solid var(--ink);filter:url(#wob);pointer-events:none}
+.tc .st.p{background:var(--olive)}
+.ti{height:110px;border:2px solid var(--ink);background:#fffdf4;margin:8px 6px 14px}
+.ti svg{width:100%;height:100%;display:block}
+.ti path,.ti rect,.ti circle,.ti line,.ti polygon{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ti .r{stroke:var(--red)}.ti .o{stroke:var(--olive)}.ti .f{fill:var(--red);stroke:none}.ti .g{fill:var(--olive);stroke:none}
+.tc h3{font:900 1.8rem/1 var(--d);margin:0 6px 2px}
+.sub{margin:0 6px 12px;font:400 .8rem var(--m);color:var(--mut)}
+.tc p{margin:0 6px 12px;color:var(--mut);font-size:1rem;line-height:1.6}
+.tc ul{list-style:none;margin:0 6px;padding:0;display:grid;gap:4px;font:400 .85rem/1.5 var(--m)}
+.tc li::before{content:'✓ ';color:var(--red);font-weight:700}
 /* team */
 .cards{display:flex;flex-wrap:wrap;gap:36px;margin-top:40px}
 .pol{background:var(--pg);padding:12px 12px 16px;width:200px;box-shadow:5px 5px 0 var(--ink);text-align:center;transition:.25s}
@@ -81,24 +108,30 @@ h1 em{font-style:normal;color:transparent;-webkit-text-stroke:3px var(--ink)}
 footer{background:var(--ink);color:#8f8a76;text-align:center;padding:30px 20px calc(30px + env(safe-area-inset-bottom,0px));font:400 .8rem var(--m);border-top:1px dashed #444}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
 @media(max-width:820px){.g2{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.ln path,.ln circle,.ln line{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}h1 .l{opacity:1;transform:none;filter:none}h1::after{transform:scaleX(1)}}
 </style>
 </head>
 <body>
 <svg class="d" aria-hidden="true"><filter id="wob"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter></svg>
 <a class="skip" href="#main">Skip to content</a>
 <header><a class="logo" href="#hero" aria-label="NABTAR">NAB<i>TAR</i></a>
-<nav aria-label="Main"><a href="#about">About</a><a href="#games">Games</a><a href="#team">Team</a><a href="#contact">Contact</a></nav></header>
+<nav aria-label="Main"><a href="#about">About</a><a href="#games">Games</a><a href="#tools">Tools</a><a href="#team">Team</a><a href="#contact">Contact</a></nav></header>
 
 <main id="main">
 <section id="hero" aria-label="Intro">
   <canvas id="ink" aria-hidden="true"></canvas>
   <div class="hc">
-    <h1>Nab<em>tar</em></h1>
-    <p class="tl">A small studio drawing strange worlds.</p>
+    <h1 aria-label="Nabtar">Nab<em>tar</em></h1>
+    <p class="tl">A small studio drawing <span id="rw">strange worlds</span>.</p>
     <a class="btn" href="#games">SEE THE GAMES ↓</a>
   </div>
-  <div class="hint" aria-hidden="true">↑ draw on me</div>
+  <div class="pens" role="group" aria-label="Pen">
+    <button class="c" style="--c:#15140f" aria-label="Black ink" aria-pressed="true" data-c="21,20,15"></button>
+    <button class="c" style="--c:#d4372b" aria-label="Red ink" aria-pressed="false" data-c="212,55,43"></button>
+    <button class="c" style="--c:#59682c" aria-label="Olive ink" aria-pressed="false" data-c="89,104,44"></button>
+    <button class="x" id="clr">CLEAR</button>
+  </div>
+  <div class="hint" id="hint" aria-hidden="true">↑ draw on me</div>
 </section>
 
 <section id="about"><div class="wrap g2">
@@ -126,6 +159,37 @@ footer{background:var(--ink);color:#8f8a76;text-align:center;padding:30px 20px c
   </div>
 </div></section>
 
+<section id="tools"><div class="wrap">
+  <span class="note rv">Tools</span><h2 class="rv">We also build the pencils</h2>
+  <p class="lead rv">Besides games, NABTAR makes its own creative software in Godot: editing, drawing, pixels and 3D, made by people who use them every day.</p>
+  <div class="tg rv">
+  <article class="tc"><i class="tape"></i><span class="st p">PLANNED</span>
+    <div class="ti"><svg viewBox="0 0 300 120" aria-hidden="true"><rect x="40" y="22" width="220" height="56"/><rect class="r" x="52" y="34" width="70" height="14"/><rect class="o" x="128" y="34" width="60" height="14"/><rect class="r" x="194" y="34" width="54" height="14"/><rect class="o" x="52" y="56" width="100" height="14"/><line x1="158" y1="14" x2="158" y2="92"/><polygon class="f" points="150,10 166,10 158,20"/><line x1="40" y1="100" x2="260" y2="100"/></svg></div>
+    <h3>Video Editor</h3><div class="sub">Video editing</div>
+    <p>A light timeline editor for trailers, devlogs and short clips. Cut, arrange, add text and sound, and export without a heavy suite.</p>
+    <ul><li>Multi-track timeline with cuts and trims</li><li>Text, transitions and audio tracks</li><li>Export for YouTube and social clips</li></ul>
+    <div class="tags"><span>Godot</span><span>Video</span><span>Trailers</span></div></article>
+  <article class="tc"><i class="tape"></i><span class="st">IN DEVELOPMENT</span>
+    <div class="ti"><svg viewBox="0 0 300 120" aria-hidden="true"><path d="M40 90 C80 20 110 110 150 50 S230 20 262 70"/><circle class="r" cx="40" cy="90" r="6"/><circle class="r" cx="150" cy="50" r="6"/><circle class="r" cx="262" cy="70" r="6"/><line class="o" x1="40" y1="90" x2="68" y2="52"/><line class="o" x1="150" y1="50" x2="124" y2="86"/></svg></div>
+    <h3>VectorStudio</h3><div class="sub">Digital drawing · vector</div>
+    <p>An Illustrator and Inkscape style app for clean, scalable drawing. Built for logos, icons, UI and game art that stays sharp at any size.</p>
+    <ul><li>Pen, shape and node editing tools</li><li>Layers, colors and gradients</li><li>SVG export for the web and for games</li></ul>
+    <div class="tags"><span>Godot 4.7</span><span>Vector</span><span>Phase 1 done</span></div></article>
+  <article class="tc"><i class="tape"></i><span class="st p">PLANNED</span>
+    <div class="ti"><svg viewBox="0 0 300 120" aria-hidden="true"><rect x="90" y="10" width="120" height="100"/><rect class="g" x="102" y="76" width="12" height="12"/><rect class="g" x="114" y="64" width="12" height="12"/><rect class="g" x="126" y="52" width="12" height="12"/><rect class="f" x="138" y="40" width="12" height="12"/><rect class="f" x="150" y="52" width="12" height="12"/><rect class="g" x="162" y="64" width="12" height="12"/><rect class="g" x="174" y="76" width="12" height="12"/></svg></div>
+    <h3>Pixel Editor</h3><div class="sub">Pixel art</div>
+    <p>A focused pixel art editor with sprite animation. Small canvases, tight palettes and a fast loop from drawing to the game engine.</p>
+    <ul><li>Pencil, fill, mirror and palette tools</li><li>Frame animation with onion skin</li><li>Sprite sheet export for Godot</li></ul>
+    <div class="tags"><span>Godot</span><span>Pixel art</span><span>Sprites</span></div></article>
+  <article class="tc"><i class="tape"></i><span class="st">IN DEVELOPMENT</span>
+    <div class="ti"><svg viewBox="0 0 300 120" aria-hidden="true"><polygon points="150,12 214,44 214,92 150,112 86,92 86,44"/><line x1="86" y1="44" x2="150" y2="68"/><line x1="214" y1="44" x2="150" y2="68"/><line class="r" x1="150" y1="68" x2="150" y2="112"/><circle class="f" cx="150" cy="68" r="5"/><circle class="f" cx="214" cy="44" r="5"/><circle class="f" cx="86" cy="44" r="5"/></svg></div>
+    <h3>VERTEX</h3><div class="sub">3D modeling and creation</div>
+    <p>A Blender style 3D editor made in Godot. Model, arrange and shape objects in a real viewport, with tools that feel familiar from the start.</p>
+    <ul><li>Viewport, camera, selection and transforms</li><li>Edit mode: extrude, inset, bevel, loop cut</li><li>Outliner, undo/redo and save/load</li></ul>
+    <div class="tags"><span>Godot 4.7</span><span>3D</span><span>Phase 2 in progress</span></div></article>
+  </div>
+</div></section>
+
 <section id="team"><div class="wrap"><span class="note rv">Team</span><h2 class="rv">Three people, a lot of pencils</h2><div class="cards" id="cards"></div></div></section>
 
 <section id="contact"><div class="wrap rv"><span class="note">Contact</span><h2>Say hi. Bring weird ideas.</h2>
@@ -144,17 +208,28 @@ const EXT=['png','jpg','jpeg','webp'],DIR=['img/','images/',''];
 function tryImg(img){const c=[];DIR.forEach(d=>EXT.forEach(x=>c.push(d+img.dataset.b+'.'+x)));c.push(img.dataset.r);let k=0;img.onerror=()=>{k++;if(k<c.length)img.src=c[k];else img.remove()};img.src=c[0]}
 document.querySelectorAll('.ph img').forEach(tryImg);
 $('yr').textContent=new Date().getFullYear();
+/* title inks in letter by letter */
+(function(){let i=0;const h=document.querySelector('h1');
+ const wrap=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType==3){const f=document.createDocumentFragment();[...c.textContent].forEach(ch=>{const s=document.createElement('span');s.className='l';s.setAttribute('aria-hidden','true');s.style.setProperty('--i',i++);s.textContent=ch;f.appendChild(s)});c.replaceWith(f)}else wrap(c)})};
+ wrap(h)})();
 setTimeout(()=>document.body.classList.add('ready'),100);
+/* rotating word */
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,rw=$('rw'),WORDS=['strange worlds','weird games','crooked ideas','tiny monsters','ink and pencil'];let wi=0;
+if(!RM)setInterval(()=>{rw.classList.add('out');setTimeout(()=>{wi=(wi+1)%WORDS.length;rw.textContent=WORDS[wi];rw.classList.remove('out')},350)},2600);
 /* doodle canvas */
-const cv=$('ink'),cx=cv.getContext('2d'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;let W,H,S=[],dn=false,last=null;
+const cv=$('ink'),cx=cv.getContext('2d');let W,H,S=[],dn=false,last=null,col='21,20,15';const LIFE=9000;
 function rs(){const r=devicePixelRatio||1;W=cv.offsetWidth;H=cv.offsetHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0)}
 rs();addEventListener('resize',rs);
 function pt(e){const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top,t:performance.now()}}
 cv.addEventListener('pointerdown',e=>{dn=true;last=null});addEventListener('pointerup',()=>dn=false);
-cv.addEventListener('pointermove',e=>{if(RM||(e.pointerType=='mouse'?false:!dn)&&e.pointerType!='mouse')return;const p=pt(e);if(last)S.push([last,p]);last=p;if(S.length>900)S.shift()});
+cv.addEventListener('pointermove',e=>{if(RM||(e.pointerType=='mouse'?false:!dn)&&e.pointerType!='mouse')return;const p=pt(e);
+ if(last){const sp=Math.hypot(p.x-last.x,p.y-last.y);p.w=Math.max(1.5,Math.min(7,7-sp*.12));p.c=col;S.push([last,p]);$('hint').classList.add('gone')}last=p;if(S.length>1400)S.shift()});
 cv.addEventListener('pointerleave',()=>last=null);
-(function f(){cx.clearRect(0,0,W,H);const n=performance.now();S=S.filter(s=>n-s[1].t<7000);cx.lineCap='round';
- S.forEach(s=>{const a=1-(n-s[1].t)/7000;cx.strokeStyle=`rgba(21,20,15,${a})`;cx.lineWidth=2+3*a;cx.beginPath();cx.moveTo(s[0].x,s[0].y);cx.lineTo(s[1].x,s[1].y);cx.stroke()});requestAnimationFrame(f)})();
+document.querySelectorAll('.pens .c').forEach(b=>b.addEventListener('click',()=>{col=b.dataset.c;document.querySelectorAll('.pens .c').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+$('clr').addEventListener('click',()=>{S=[];last=null});
+let vis=true;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe($('hero'));
+(function f(){requestAnimationFrame(f);if(!vis)return;cx.clearRect(0,0,W,H);const n=performance.now();S=S.filter(s=>n-s[1].t<LIFE);cx.lineCap='round';cx.lineJoin='round';
+ S.forEach(s=>{const a=1-(n-s[1].t)/LIFE;cx.strokeStyle=`rgba(${s[1].c},${a})`;cx.lineWidth=s[1].w*(.4+.6*a);cx.beginPath();cx.moveTo(s[0].x,s[0].y);cx.lineTo(s[1].x,s[1].y);cx.stroke()})})();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script>
